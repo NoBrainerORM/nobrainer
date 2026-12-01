@@ -2,9 +2,16 @@
 
 require 'spec_helper'
 
+# Prefer try_lock with explicit unlock when testing contention, and pass :expire
+# explicitly when timing matters. Set LOCK_SPEC_HARD=true in CI for hard durability.
 describe NoBrainer::Lock do # rubocop:disable RSpec/SpecFilePathFormat
   let(:lock1) { described_class.new(:some_key) }
   let(:lock2) { described_class.new(:some_key) }
+
+  before do
+    NoBrainer.purge!
+    described_class.table_wait
+  end
 
   it 'locks with try_lock' do
     expect(lock1.try_lock).to be_truthy

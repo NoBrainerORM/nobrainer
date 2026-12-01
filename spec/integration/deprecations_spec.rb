@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 describe NoBrainer::Deprecations do # rubocop:disable RSpec/SpecFilePathFormat
-  before { allow(NoBrainer.logger).to receive(:warn).and_call_original }
+  before { allow(NoBrainer.logger).to receive(:warn) }
 
   %w[1.8.7 1.9.0 2.1.0].each do |ruby_version|
     describe "#check#{ruby_version}" do

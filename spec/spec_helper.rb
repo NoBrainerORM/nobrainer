@@ -43,6 +43,7 @@ nobrainer_conf = proc do |c|
   c.reset!
   c.rethinkdb_url = "rethinkdb://#{database_host}/#{db_name}"
   c.environment = :test
+  c.run_options = { :durability => :hard } if ENV['LOCK_SPEC_HARD'] == 'true'
   c.logger = Logger.new(STDERR).tap { |l| l.level = ENV['DEBUG'].presence ? Logger::DEBUG : Logger::WARN }
   c.driver = :em if ENV['EM'] == 'true'
 end
