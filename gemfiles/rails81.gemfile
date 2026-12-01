@@ -1,0 +1,11 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+gemspec
+
+eval_gemfile 'Gemfile.ci_tools'
+eval_gemfile 'Gemfile.dev'
+eval_gemfile 'Gemfile.ruby3'
+
+gem 'activemodel', '~> 8.1.0'
+gem 'activesupport', '~> 8.1.0'
